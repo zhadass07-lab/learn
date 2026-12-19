@@ -719,13 +719,10 @@
     document.getElementById("openVideoBtn").onclick = () => {
       const q = filtered[idx] || QUESTIONS[0];
       const subj = SUBJECTS.find(s => s.id === q.subject) || SUBJECTS[0];
-      document.getElementById("videoModalTitle").textContent = `🎬 סרטון הסבר — ${subj.name} (${q.topic})`;
-      const watchUrl = `https://www.youtube.com/watch?v=${subj.videoId}`;
-      const watchLink = document.getElementById("videoWatchLink");
-      if (watchLink) watchLink.href = watchUrl;
-      videoIframe.src = `https://www.youtube-nocookie.com/embed/${subj.videoId}?autoplay=1&rel=0&playsinline=1`;
-      document.getElementById("videoCaption").textContent = `נושא מומלץ לצפייה: ${subj.videoTitle} • גיל מותאם: ${ageSelect.value === "all" ? q.age : ageSelect.value}`;
-      videoModal.style.display = "flex";
+      const term = `${subj.name} ${q.topic} הסבר לילדים`;
+      const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(term);
+      const w = window.open(url, "_blank", "noopener");
+      if (!w) window.location.href = url;
     };
     document.getElementById("closeVideoBtn").onclick = () => {
       videoIframe.src = "";
